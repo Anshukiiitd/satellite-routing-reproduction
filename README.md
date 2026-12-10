@@ -58,6 +58,24 @@ The detector never sees the phase, the gateway switch or packet outcomes. In the
     `-- analysis/            results tables and plots
 ```
 
+## Code and pre-trained models used
+
+| What | Where |
+|---|---|
+| Reproduction and extension code (this repo) | https://github.com/Anshukiiitd/satellite-routing-reproduction |
+| Simulator and released pre-trained models (authors) | https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator |
+| Pre-trained networks folder | [`pre_trained_NNs/`](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator/tree/main/pre_trained_NNs) |
+
+Pre-trained models are **not** copied into this repo. Get them from the authors' repo above (it ships `qNetwork_2GTs.h5`, `qTarget_2GTs.h5`, `qNetwork_3GTs.h5`, `qTarget_3GTs.h5`, `qNetwork_8GTs_6secs_nocon.h5`, `qTarget_8GTs_6secs_nocon.h5`, the `lastHop` variants and the `qTablesExport_*` folders).
+
+| Used by | Checkpoint |
+|---|---|
+| Extension (P1/P2/P3, `extension/`) | `pre_trained_NNs/qNetwork_2GTs.h5` and `qTarget_2GTs.h5` (released two-gateway model, the starting point of every variant) |
+| Fig. 12 run `fig12_author2` | the same released `qNetwork_2GTs.h5` / `qTarget_2GTs.h5` |
+| Fig. 12 run `fig12_baseline31` | a two-gateway checkpoint we trained ourselves on OMNI (not released, so it is not in either repo) |
+
+Place the downloaded `pre_trained_NNs/` folder inside the simulator folder (next to `SimulationRL.py`) and pass that folder with `--sim <SIM>`.
+
 ## Running the code
 
 The authors' MA-DRL simulator ([SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator)) is not included; clone it separately. Install its requirements (Python 3.9-3.11, tensorflow 2.13, keras 2.13.1, numpy, pandas, matplotlib, simpy 4.0.1; CPU is enough), then:
