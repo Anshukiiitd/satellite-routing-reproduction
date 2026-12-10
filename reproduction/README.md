@@ -40,3 +40,21 @@ Each run lives in `experiments/<run>/` with its scripts, `run.slurm` and per-var
 Top-level `paper_8gateways.slurm` and `paper_8gt_eval.slurm` launch the 8-gateway runs. Update the account, partition and paths for your cluster before `sbatch`.
 
 Reproduces experiments of [Lozano-Cuadra et al., IEEE Trans. Commun. 2025](https://doi.org/10.1109/TCOMM.2025.3562522), run with the authors' simulator [SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator).
+
+## Q-network weights and training logs
+
+`training_exports/checkpoint_weights.csv` exports every weight and bias from the final
+online and target network checkpoints for the two-gateway and
+eight-gateway models trained on OMNI.
+
+`training_exports/training_log_index.csv` maps the exported training logs to their
+original run folders. The logs contain available measurements such as
+loss, rewards, exploration, and training activity. The extension's
+learning-event logs also show when its learning-rate boost activated.
+
+The weight CSV contains final checkpoint values. It does not record
+how each weight changed after every optimizer step. The original
+`.h5` files are the checkpoints used to load the models.
+
+The full raw logs (`qnetwork_csv_export.zip`, about 95 MB) are too large for this
+repository and are kept as a separate download; ask the authors of this repo for a copy.
