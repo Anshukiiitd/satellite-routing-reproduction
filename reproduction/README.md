@@ -4,10 +4,6 @@ Contents: top-level scripts (`figure4_day.py`, `oneweb_check.py`, `oneweb18_fini
 
 Not included: the simulator itself (MA-DRL_Routing_Simulator) and bulk outputs. Experiments were run on the OMNI cluster via Slurm.
 
-## What matched the paper
-- TODO
+## Comparison with the paper
+See `Satellite_Routing_Reproduction.ipynb` for the plots and comparison tables against the paper's figures.
 
-## What differed
-- TODO
-
-(Add selected plots and comparison tables here.)

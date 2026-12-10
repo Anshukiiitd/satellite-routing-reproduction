@@ -1,6 +1,6 @@
 ﻿# Extension: P1 / P2 / P3 comparison
 
-TODO: one paragraph describing what P1, P2 and P3 are.
+Three variants (P1, P2, P3) of the drift-handling mechanism in `sim/drift_rl.py` are compared on Mauritius on-time delivery, retention loss between phases A1 and A2, delivered P95 latency, optimizer steps, sharing bytes and alarm counts.
 
 ## Outcome (held-out seeds 2-6)
 P3 met the retention criterion and tied P1 on on-time delivery.
@@ -14,3 +14,4 @@ P3 met the retention criterion and tied P1 on on-time delivery.
 
 Files: `sim/drift_rl.py` (kept in `sim/` to preserve the original layout), `launcher.py`, `run.slurm`, `analysis/`.
 Requires the MA-DRL routing simulator (not included).
+
