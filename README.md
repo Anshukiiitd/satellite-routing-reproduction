@@ -73,10 +73,10 @@ The authors' released models are included unmodified in [`pre_trained_NNs/`](pre
 | Used by | Checkpoint | Retrievable |
 |---|---|---|
 | Extension P1/P2/P3; Fig. 12 `fig12_author2` | released `qNetwork_2GTs.h5` / `qTarget_2GTs.h5` | Yes, from the authors' repo |
-| Fig. 12 `fig12_baseline31`, Fig. 9, `oneweb18_check`, `paper_mauritius3` | 2-gateway model we trained on OMNI | Yes, in [reproduction/results/2gateway_omni_checkpoint](reproduction/results/2gateway_omni_checkpoint) |
+| Fig. 12 `fig12_baseline31`, Fig. 9, `oneweb18_check`, `paper_mauritius3` | 2-gateway model we trained (stored on OMNI) | Yes, in [reproduction/results/2gateway_omni_checkpoint](reproduction/results/2gateway_omni_checkpoint) |
 | Fig. 7b, `paper_cka8` | 8-gateway model we trained on OMNI (`paper_8gateways.slurm`) | Yes, in [reproduction/results/8gateway_training_job10825/models](reproduction/results/8gateway_training_job10825/models) |
 
-Both OMNI-trained checkpoints are archived in this repo; only their training driver scripts are missing (see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md)). [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
+Both OMNI-trained checkpoints are archived in this repo; their training sources are in [reproduction/checkpoint_training_sources](reproduction/checkpoint_training_sources) (see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md)). [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
 Copy `pre_trained_NNs/` from this repo into the simulator folder (next to `SimulationRL.py`) and pass that folder with `--sim <SIM>`.
 
 ## Running the code

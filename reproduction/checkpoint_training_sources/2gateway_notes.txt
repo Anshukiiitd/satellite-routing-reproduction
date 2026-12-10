@@ -1,0 +1,7 @@
+Offline training from scratch on CPU; seed 1.
+Kepler; 2 active gateways; 18 listed locations.
+Fraction 1.0; simulated duration 2 seconds.
+No movement during this run; FL disabled.
+Legacy-Keras and plotting fixes included.
+Zero-rate candidate-link filter included.
+Authors' learning update retained; DDQN discrepancy unmodified.

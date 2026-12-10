@@ -10,7 +10,7 @@ Copied unmodified into [`pre_trained_NNs/`](../pre_trained_NNs/). Upstream sourc
 |---|---|
 | `qNetwork_2GTs.h5`, `qTarget_2GTs.h5` | Extension P1/P2/P3 (`extension/`); Fig. 12 runs `fig12_author2` and `fig12_trace2` |
 
-## B. Trained by us on OMNI (included in this repo)
+## B. Trained by us, stored on OMNI (included in this repo)
 
 | Checkpoint (OMNI path, relative to `~/Satellite_Routing_Project`) | Used by |
 |---|---|
