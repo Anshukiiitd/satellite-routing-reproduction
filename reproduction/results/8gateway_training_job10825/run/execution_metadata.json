@@ -1,0 +1,7 @@
+{
+  "slurm_job": "10825",
+  "python": "/home/anshuk/Satellite_Routing_Project/.venv/bin/python",
+  "seed": 1,
+  "checkpoint_interval_sim_s": 0.5,
+  "note": "Model snapshots do not preserve the full SimPy environment or replay-buffer state."
+}

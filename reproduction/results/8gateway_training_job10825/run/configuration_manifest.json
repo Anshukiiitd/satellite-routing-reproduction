@@ -1,0 +1,45 @@
+{
+  "purpose": "Base-paper eight-gateway offline experiment",
+  "paper_figures": [
+    "6",
+    "7a"
+  ],
+  "constellation": "Kepler",
+  "active_gateways": [
+    "Malaga",
+    "Los Angeles",
+    "Mauritius",
+    "Vardø",
+    "Nuuk",
+    "Nemea",
+    "Azores",
+    "Bangalore"
+  ],
+  "listed_locations": [
+    "Malaga",
+    "Los Angeles",
+    "Mauritius",
+    "Vardø",
+    "Nuuk",
+    "Nemea",
+    "Azores",
+    "Bangalore",
+    "Aalborg",
+    "Inuvik",
+    "Hawaii",
+    "Svalbard",
+    "Cordoba",
+    "Tolhuin",
+    "Tokyo",
+    "Awarua",
+    "Jeju",
+    "Singapore"
+  ],
+  "traffic_load": 0.5,
+  "simulation_seconds": 4.0,
+  "training_from_scratch": true,
+  "movement_during_run": false,
+  "FL": false,
+  "traffic_denominator": "Retained repository implementation and 18 listed locations. Historical README denominator discrepancy remains documented.",
+  "status": "PREPARED_NOT_RUN"
+}
