@@ -34,3 +34,5 @@ Each run lives in `experiments/<run>/` with its scripts, `run.slurm` and per-var
 | `paper_cka8`, `paper_mauritius3` | CKA and Mauritius studies |
 
 Top-level `paper_8gateways.slurm` and `paper_8gt_eval.slurm` launch the 8-gateway runs. Update the account, partition and paths for your cluster before `sbatch`.
+
+Reproduces experiments of [Lozano-Cuadra et al., IEEE Trans. Commun. 2025](https://doi.org/10.1109/TCOMM.2025.3562522), run with the authors' simulator [SatCom-TELMA/MA-DRL](https://github.com/SatCom-TELMA/MA-DRL).
