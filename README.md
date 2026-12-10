@@ -47,6 +47,7 @@ The detector never sees the phase, the gateway switch or packet outcomes. In the
 .
 |-- README.md, LICENSE, .gitignore
 |-- docs/                    hero figure and constellation map used in this README
+|-- data/                    authors' input CSVs (Gateways, input, inputRL) and links to their result CSVs
 |-- reproduction/            scripts, Slurm jobs and configs used to reproduce the paper's experiments
 |   |-- figures/             Figures 4-12 (Fig. 12 partial)
 |   |-- experiments/<run>/   per-run scripts, run.slurm, inputRL.csv configs
