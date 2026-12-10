@@ -76,7 +76,7 @@ The authors' released models are included unmodified in [`pre_trained_NNs/`](pre
 | Fig. 12 `fig12_baseline31`, Fig. 9, `oneweb18_check`, `paper_mauritius3` | 2-gateway model we trained on OMNI | No, see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) |
 | Fig. 7b, `paper_cka8` | 8-gateway model we trained on OMNI (`paper_8gateways.slurm`) | No, see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) |
 
-The OMNI-trained checkpoints are not archived in this repo, so those experiments cannot be re-run bit-for-bit from here. [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
+The 2-gateway OMNI-trained checkpoint is not archived in this repo, so the experiments that use it cannot be re-run bit-for-bit from here. [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
 Copy `pre_trained_NNs/` from this repo into the simulator folder (next to `SimulationRL.py`) and pass that folder with `--sim <SIM>`.
 
 ## Running the code

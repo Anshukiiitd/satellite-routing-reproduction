@@ -23,6 +23,8 @@ The simulator itself (MA-DRL Routing Simulator) and bulk simulation outputs are 
 
 Raw outputs of the five 3-gateway sharing-variant runs (nothing, modelAnticipation, plane, full, combination) are in [results/Figure_12_sharing_variants](results/Figure_12_sharing_variants).
 
+The 8-gateway training run (job 10825) behind Fig. 6/7a, with its final model, snapshots, run files and extra figures, is in [results/8gateway_training_job10825](results/8gateway_training_job10825) and [figures/8gateway_training_run](figures/8gateway_training_run).
+
 ## Code layout
 
 Each run lives in `experiments/<run>/` with its scripts, `run.slurm` and per-variant `inputRL.csv` configs.
