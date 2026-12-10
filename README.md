@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/hero.svg" alt="P3: self-triggered adaptive anchoring - each satellite detects drift locally and boosts learning only when needed" width="100%">
 </p>
 
