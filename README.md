@@ -64,16 +64,17 @@ The detector never sees the phase, the gateway switch or packet outcomes. In the
 |---|---|
 | Reproduction and extension code (this repo) | https://github.com/Anshukiiitd/satellite-routing-reproduction |
 | Simulator and released pre-trained models (authors) | https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator |
-| Pre-trained networks folder | [`pre_trained_NNs/`](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator/tree/main/pre_trained_NNs) |
+| Pre-trained networks folder (pinned to commit `c0976e9`) | [`pre_trained_NNs/`](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator/tree/c0976e9005e3acd0455831c4a493d7a3b8b5db3e/pre_trained_NNs) |
 
 Pre-trained models are **not** copied into this repo. Get them from the authors' repo above (it ships `qNetwork_2GTs.h5`, `qTarget_2GTs.h5`, `qNetwork_3GTs.h5`, `qTarget_3GTs.h5`, `qNetwork_8GTs_6secs_nocon.h5`, `qTarget_8GTs_6secs_nocon.h5`, the `lastHop` variants and the `qTablesExport_*` folders).
 
-| Used by | Checkpoint |
-|---|---|
-| Extension (P1/P2/P3, `extension/`) | `pre_trained_NNs/qNetwork_2GTs.h5` and `qTarget_2GTs.h5` (released two-gateway model, the starting point of every variant) |
-| Fig. 12 run `fig12_author2` | the same released `qNetwork_2GTs.h5` / `qTarget_2GTs.h5` |
-| Fig. 12 run `fig12_baseline31` | a two-gateway checkpoint we trained ourselves on OMNI (not released, so it is not in either repo) |
+| Used by | Checkpoint | Retrievable |
+|---|---|---|
+| Extension P1/P2/P3; Fig. 12 `fig12_author2` | released `qNetwork_2GTs.h5` / `qTarget_2GTs.h5` | Yes, from the authors' repo |
+| Fig. 12 `fig12_baseline31`, Fig. 9, `oneweb18_check`, `paper_mauritius3` | 2-gateway model we trained on OMNI | No, see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) |
+| Fig. 7b, `paper_cka8` | 8-gateway model we trained on OMNI (`paper_8gateways.slurm`) | No, see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) |
 
+The OMNI-trained checkpoints are not archived in this repo, so those experiments cannot be re-run bit-for-bit from here. [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
 Place the downloaded `pre_trained_NNs/` folder inside the simulator folder (next to `SimulationRL.py`) and pass that folder with `--sim <SIM>`.
 
 ## Running the code
