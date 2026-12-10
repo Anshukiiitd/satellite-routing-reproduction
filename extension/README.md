@@ -18,4 +18,4 @@ Requires the MA-DRL routing simulator (not included).
 
 Plots: `analysis/fig_ontime_timeline.png` (held-out seeds 2-6, use this for results) and `analysis/pilot_seed_1.png` (pilot seed 1, diagnostic only).
 
-Built on top of the code of [Lozano-Cuadra et al., IEEE Trans. Commun. 2025](https://doi.org/10.1109/TCOMM.2025.3562522): [SatCom-TELMA/MA-DRL](https://github.com/SatCom-TELMA/MA-DRL). See the root README for the full citation.
+Built on top of the code of [Lozano-Cuadra et al., IEEE Trans. Commun. 2025](https://doi.org/10.1109/TCOMM.2025.3562522): [SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator). See the root README for the full citation.

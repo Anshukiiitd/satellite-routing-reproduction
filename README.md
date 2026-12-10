@@ -8,7 +8,7 @@
 
 This repo has two parts:
 
-1. **Reproduction** of the decentralized multi-agent deep-RL (MA-DRL) routing approach for LEO satellite constellations from [*Continual Deep Reinforcement Learning for Decentralized Satellite Routing*](https://doi.org/10.1109/TCOMM.2025.3562522) (Lozano-Cuadra, Soret, Leyva-Mayorga, Popovski; IEEE Trans. Commun., 2025), using the authors' open-source simulator, [SatCom-TELMA/MA-DRL](https://github.com/SatCom-TELMA/MA-DRL).
+1. **Reproduction** of the decentralized multi-agent deep-RL (MA-DRL) routing approach for LEO satellite constellations from [*Continual Deep Reinforcement Learning for Decentralized Satellite Routing*](https://doi.org/10.1109/TCOMM.2025.3562522) (Lozano-Cuadra, Soret, Leyva-Mayorga, Popovski; IEEE Trans. Commun., 2025), using the authors' open-source simulator, [SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator).
 2. **Extension (the new part): P3, a self-triggered adaptive anchor.** When traffic changes, each satellite notices on its own that its Q-network predictions have drifted, relaxes its anchor to the old policy, and boosts its learning rate for a short burst. Nothing tells it a change happened.
 
 ## The main idea
@@ -60,7 +60,7 @@ The detector never sees the phase, the gateway switch or packet outcomes. In the
 
 ## Running the code
 
-The authors' MA-DRL simulator ([SatCom-TELMA/MA-DRL](https://github.com/SatCom-TELMA/MA-DRL)) is not included; clone it separately. Install its requirements (Python 3.9-3.11, tensorflow 2.13, keras 2.13.1, numpy, pandas, matplotlib, simpy 4.0.1; CPU is enough), then:
+The authors' MA-DRL simulator ([SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator)) is not included; clone it separately. Install its requirements (Python 3.9-3.11, tensorflow 2.13, keras 2.13.1, numpy, pandas, matplotlib, simpy 4.0.1; CPU is enough), then:
 
 ```powershell
 python extension/sim/drift_rl.py selftest
@@ -75,7 +75,7 @@ Reproduction runs were launched with Slurm; see `reproduction/experiments/<run>/
 The simulator, state/action/reward design, pre-trained checkpoints and the paper's results are the work of the original authors. This repository only reproduces their experiments (`reproduction/`) and adds the P1/P2/P3 learning-rule extension on top of their code (`extension/`). Please cite the paper and the original repository if you use this work:
 
 - Paper: F. Lozano-Cuadra, B. Soret, I. Leyva-Mayorga and P. Popovski, "Continual Deep Reinforcement Learning for Decentralized Satellite Routing," *IEEE Transactions on Communications*, vol. 73, no. 10, 2025, doi: [10.1109/TCOMM.2025.3562522](https://doi.org/10.1109/TCOMM.2025.3562522).
-- Code: [github.com/SatCom-TELMA/MA-DRL](https://github.com/SatCom-TELMA/MA-DRL)
+- Code: [github.com/SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator)
 
 ```bibtex
 @article{lozanocuadra2025continual,
