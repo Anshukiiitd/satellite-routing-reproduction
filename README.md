@@ -39,17 +39,18 @@ The detector never sees the phase, the gateway switch or packet outcomes. In the
 
 **Outcome:** P3 meets the pre-declared retention criterion (no more than 2 pp worse than P1 on the original pair) and ties P1 on on-time delivery to Mauritius. In these runs the benefit of P3 is a label-free drift signal that costs nothing in retention; it does not beat P1 on on-time delivery. Measures were declared before running and not tuned in favour of P3.
 
-![On-time timeline](docs/fig_ontime_timeline.png)
+![On-time timeline (held-out seeds 2-6)](extension/analysis/fig_ontime_timeline.png)
 
 ## Repository structure
 
 ```text
 .
 |-- README.md, LICENSE, .gitignore
-|-- docs/                    figures used in this README
+|-- docs/                    hero figure and constellation map used in this README
 |-- reproduction/            scripts, Slurm jobs and configs used to reproduce the paper's experiments
-|   |-- *.py, *.slurm        drivers (Fig. 4, 7b, 12; OneWeb checks; 8-gateway runs)
+|   |-- figures/             Figures 4-12 (Fig. 12 partial)
 |   |-- experiments/<run>/   per-run scripts, run.slurm, inputRL.csv configs
+|   |-- paper_8gateways.slurm, paper_8gt_eval.slurm
 |   `-- Satellite_Routing_Reproduction.ipynb
 `-- extension/
     |-- sim/drift_rl.py      the whole extension in one file (P1/P2/P3, detector, analysis)

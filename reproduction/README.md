@@ -1,9 +1,36 @@
-﻿# Reproduction
+# Reproduction
 
-Contents: top-level scripts (`figure4_day.py`, `oneweb_check.py`, `oneweb18_finish.py`, `fig7b_control.py`, `fig12_*.py`, Slurm files) and `experiments/<run>/` with each run's scripts, `run.slurm`, `inputRL.csv` configs. The notebook `Satellite_Routing_Reproduction.ipynb` contains the analysis.
+Scripts, Slurm jobs and configs used to reproduce the paper's experiments on the OMNI cluster, the figures they produced, and the analysis notebook (`Satellite_Routing_Reproduction.ipynb`).
 
-Not included: the simulator itself (MA-DRL_Routing_Simulator) and bulk outputs. Experiments were run on the OMNI cluster via Slurm.
+The simulator itself (MA-DRL Routing Simulator) and bulk simulation outputs are not included.
 
-## Comparison with the paper
-See `Satellite_Routing_Reproduction.ipynb` for the plots and comparison tables against the paper's figures.
+## Figures
 
+| Figure | File | Status |
+|---|---|---|
+| 4 | [Independent_Figure4.pdf](figures/Figure_04/Independent_Figure4.pdf) | Independent comparison; the OneWeb layout/schedule caveat applies |
+| 5 | [combined_path_latency_throughput.png](figures/Figure_05/combined_path_latency_throughput.png), [Throughput_CDF_All_Paths.png](figures/Figure_05/Throughput_CDF_All_Paths.png) | Kepler throughput outputs |
+| 6, 7a | [figures/Figure_06_training](figures/Figure_06_training), [figures/Figure_07a_latency](figures/Figure_07a_latency) | Training-export plots grouped by metric; not certified as exact paper-panel matches |
+| 7b | [Figure7b.png](figures/Figure_07b/Figure7b.png) | Follow-up control plot |
+| 8 | [fig8_pair_10923.pdf](figures/Figure_08/fig8_pair_10923.pdf) | Exported comparison PDF |
+| 9 | [Figure09_latency_CDF_from_OMNI.png](figures/Figure_09/Figure09_latency_CDF_from_OMNI.png) | New empirical CDF from the three delivered-packet CSVs of OMNI job 11361; a supporting comparison, not an exact copy of the published panel |
+| 10, 11 | [Figures10_11.pdf](figures/Figures_10_and_11/Figures10_11.pdf) | Both figures in one PDF |
+| 12 | [figures/Figure_12_partial](figures/Figure_12_partial) | Partial reproduction: latency plots from runs `fig12_author2` and `fig12_baseline31`; no finalized standalone comparison. The `fig12_trace2` run produced output identical to `fig12_author2` |
+
+![Figure 9 latency CDF](figures/Figure_09/Figure09_latency_CDF_from_OMNI.png)
+
+![Figure 7b control](figures/Figure_07b/Figure7b.png)
+
+## Code layout
+
+Each run lives in `experiments/<run>/` with its scripts, `run.slurm` and per-variant `inputRL.csv` configs.
+
+| Run | Purpose |
+|---|---|
+| `figure4_day`, `figure4_code18`, `oneweb18_check` | Fig. 4 and the OneWeb 18-plane check |
+| `fig7b_f01` | Fig. 7b: frozen DRL vs Dijkstra |
+| `fig9_*` | Fig. 9: Dijkstra / Q-routing / MA-DRL |
+| `fig12_*` | Fig. 12 baseline and trace runs |
+| `paper_cka8`, `paper_mauritius3` | CKA and Mauritius studies |
+
+Top-level `paper_8gateways.slurm` and `paper_8gt_eval.slurm` launch the 8-gateway runs. Update the account, partition and paths for your cluster before `sbatch`.
