@@ -17,4 +17,4 @@ Figures from this run are in [`../../figures/8gateway_training_run/`](../../figu
 
 `allLatencies_8_gateways.csv` (33 MB), `epsilons_8_gateways.csv` (55 MB), `loss_8_gateways.csv` (30 MB), `rewards_8_gateways.csv` (136 MB) and `Congestion_Test/blocks_8.npy` (131 MB) stay on OMNI / local disk.
 
-Source: the local folder `RL_PROJECT/fig4,5`, which has the layout of the OMNI run `paper_8gateways/runs/offline_seed1_20261125_015808_693324` that the scripts reference. The two are assumed to be the same run; their checkpoint hashes were not compared.
+Source: the local folder `RL_PROJECT/fig4,5`. Its final checkpoint is byte-identical to `paper_8gateways/runs/offline_seed1_20261125_015808_693324/NNs/` in the OMNI export (MD5 20617AF8 / C9AB7FE3).
