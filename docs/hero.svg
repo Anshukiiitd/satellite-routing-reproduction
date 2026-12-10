@@ -1,0 +1,51 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="490" rx="18" fill="#0b1220"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#f8fafc">P3: self-triggered adaptive anchoring for satellite routing</text>
+  <text x="40" y="82" font-size="16" fill="#94a3b8">Each satellite detects drift from its own prediction error. No phase labels, no packet outcomes, no central signal.</text>
+
+  <text x="40" y="118" font-size="13" font-weight="600" fill="#cbd5e1" letter-spacing="1">SCENARIO</text>
+  <rect x="40" y="128" width="180" height="46" rx="8" fill="#334155"/>
+  <text x="130" y="148" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">A1</text>
+  <text x="130" y="165" font-size="12" fill="#cbd5e1" text-anchor="middle">Malaga - Los Angeles</text>
+  <rect x="220" y="128" width="180" height="46" rx="8" fill="#b45309"/>
+  <text x="310" y="148" font-size="14" font-weight="700" fill="#fff7ed" text-anchor="middle">B</text>
+  <text x="310" y="165" font-size="12" fill="#ffedd5" text-anchor="middle">+ Mauritius gateway</text>
+  <rect x="400" y="128" width="180" height="46" rx="8" fill="#334155"/>
+  <text x="490" y="148" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">A2</text>
+  <text x="490" y="165" font-size="12" fill="#cbd5e1" text-anchor="middle">Mauritius removed</text>
+
+  <text x="40" y="214" font-size="13" font-weight="600" fill="#cbd5e1" letter-spacing="1">DRIFT ALARMS PER RUN (P3 DETECTOR)</text>
+  <line x1="40" y1="400" x2="580" y2="400" stroke="#475569"/>
+  <rect x="85" y="352" width="90" height="48" rx="4" fill="#64748b"/>
+  <text x="130" y="344" font-size="20" font-weight="700" fill="#e2e8f0" text-anchor="middle">6</text>
+  <rect x="265" y="224" width="90" height="176" rx="4" fill="#f59e0b"/>
+  <text x="310" y="216" font-size="20" font-weight="700" fill="#fbbf24" text-anchor="middle" dy="-0">22</text>
+  <rect x="445" y="336" width="90" height="64" rx="4" fill="#64748b"/>
+  <text x="490" y="328" font-size="20" font-weight="700" fill="#e2e8f0" text-anchor="middle">8</text>
+  <text x="130" y="418" font-size="12" fill="#94a3b8" text-anchor="middle">A1</text>
+  <text x="310" y="418" font-size="12" fill="#94a3b8" text-anchor="middle">B (new traffic)</text>
+  <text x="490" y="418" font-size="12" fill="#94a3b8" text-anchor="middle">A2</text>
+
+  <text x="660" y="118" font-size="13" font-weight="600" fill="#cbd5e1" letter-spacing="1">WHAT EACH SATELLITE DOES</text>
+  <g font-size="14" fill="#e2e8f0">
+    <rect x="660" y="128" width="500" height="44" rx="8" fill="#1e293b"/>
+    <text x="680" y="155"><tspan font-weight="700" fill="#38bdf8">1</tspan>  Track windowed mean |TD-error| of its Q-network</text>
+    <rect x="660" y="186" width="500" height="44" rx="8" fill="#1e293b"/>
+    <text x="680" y="213"><tspan font-weight="700" fill="#38bdf8">2</tspan>  Local Page-Hinkley test fires when error drifts up</text>
+    <rect x="660" y="244" width="500" height="44" rx="8" fill="#78350f"/>
+    <text x="680" y="271"><tspan font-weight="700" fill="#fbbf24">3</tspan>  Alarm: anchor off (beta = 0), Adam LR x boost for t_boost steps</text>
+    <rect x="660" y="302" width="500" height="44" rx="8" fill="#1e293b"/>
+    <text x="680" y="329"><tspan font-weight="700" fill="#38bdf8">4</tspan>  Restore LR and re-enable the pull toward the old checkpoint</text>
+    <rect x="660" y="360" width="500" height="44" rx="8" fill="#1e293b"/>
+    <text x="680" y="387"><tspan font-weight="700" fill="#38bdf8">5</tspan>  Result: fast on new routes, memory of old routes kept</text>
+  </g>
+
+  <g>
+    <rect x="40" y="436" width="360" height="38" rx="19" fill="#052e16" stroke="#22c55e"/>
+    <text x="220" y="460" font-size="15" font-weight="700" fill="#86efac" text-anchor="middle">97.5% on-time to the new gateway</text>
+    <rect x="420" y="436" width="360" height="38" rx="19" fill="#052e16" stroke="#22c55e"/>
+    <text x="600" y="460" font-size="15" font-weight="700" fill="#86efac" text-anchor="middle">+0.00 pp retention loss (A1 to A2)</text>
+    <rect x="800" y="436" width="360" height="38" rx="19" fill="#451a03" stroke="#f59e0b"/>
+    <text x="980" y="460" font-size="15" font-weight="700" fill="#fcd34d" text-anchor="middle">3.7x more alarms when the traffic shifts</text>
+  </g>
+</svg>

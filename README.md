@@ -1,41 +1,35 @@
-﻿# Satellite Routing: Reproduction and Extension
+﻿<p align="center">
+  <img src="docs/hero.svg" alt="P3: self-triggered adaptive anchoring - each satellite detects drift locally and boosts learning only when needed" width="100%">
+</p>
 
-![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3-informational) ![cluster](https://img.shields.io/badge/run%20on-Slurm%20(OMNI)-lightgrey)
+# Satellite Routing: Reproduction + Self-Triggered Drift Adaptation
 
-Reproduction of a multi-agent deep-reinforcement-learning (MA-DRL) routing approach for LEO satellite constellations, plus an extension that compares three drift-handling variants (P1/P2/P3).
+![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.9--3.11-informational) ![tensorflow](https://img.shields.io/badge/tensorflow-2.13-orange) ![cluster](https://img.shields.io/badge/run%20on-Slurm%20(OMNI)-lightgrey)
 
-## Contents
+This repo has two parts:
 
-- [Repository structure](#repository-structure)
-- [Reproduction](#reproduction)
-- [Extension](#extension)
-- [Running the code](#running-the-code)
+1. **Reproduction** of the decentralized multi-agent deep-RL (MA-DRL) routing simulator for LEO satellite constellations (Lozano-Cuadra, Soret, Leyva-Mayorga, Popovski).
+2. **Extension (the new part): P3, a self-triggered adaptive anchor.** When traffic changes, each satellite notices on its own that its Q-network predictions have drifted, relaxes its anchor to the old policy, and boosts its learning rate for a short burst. Nothing tells it a change happened.
 
-## Repository structure
+## The main idea
 
-```text
-.
-|-- README.md
-|-- LICENSE
-|-- reproduction/            scripts, Slurm jobs and configs used to reproduce the paper's experiments
-|   |-- *.py, *.slurm        top-level drivers (Fig. 4, 7b, 12; OneWeb checks; 8-gateway runs)
-|   |-- experiments/<run>/   per-run scripts, run.slurm, inputRL.csv configs
-|   `-- Satellite_Routing_Reproduction.ipynb   analysis notebook
-`-- extension/               P1/P2/P3 comparison
-    |-- sim/drift_rl.py
-    |-- launcher.py, run.slurm
-    `-- analysis/            results tables and plots
-```
+In decentralized routing, a new gateway shows up and satellites must learn the new routes quickly without forgetting the old ones. P1-P3 differ only in the learning rule; the simulator, state, actions, reward, replay buffer, optimizer and sharing schedule are identical.
 
-## Reproduction
+| Variant | Learning rule |
+|---|---|
+| **P1** | Ordinary local update plus the paper's `combination` sharing (baseline) |
+| **P2** | P1 plus a fixed anchor: `theta <- (1-beta)*theta + beta*theta0` after every update, where `theta0` is the loaded checkpoint |
+| **P3** | P2, but a **local Page-Hinkley detector** on the windowed mean \|TD-error\| sets `beta = 0` and multiplies Adam's learning rate for `t_boost` updates when it fires, then restores both |
 
-Experiments covered: Fig. 4 (daily traffic / OneWeb constellation), Fig. 7b (frozen DRL vs Dijkstra), Fig. 9 (Dijkstra / Q-routing / MA-DRL), Fig. 12 (baseline and trace runs), and the 8-gateway, CKA and Mauritius studies. See [reproduction/README.md](reproduction/README.md) and the notebook for the comparison with the paper.
+The detector never sees the phase, the gateway switch or packet outcomes. In the experiment it still reacts to the change: alarms go from about 6 (A1) to about 22 (B) and back to about 8 (A2).
 
-## Extension
+### Scenario
 
-The extension compares P1, P2 and P3 on held-out seeds 2-6. P3 met the retention criterion and tied P1 on on-time delivery. Details in [extension/README.md](extension/README.md).
+**A1** Malaga <-> Los Angeles, then **B** adds Mauritius traffic, then **A2** removes Mauritius. The start point is the released two-gateway checkpoint. Gateways (red x) on the 7x20 constellation:
 
-![On-time timeline](extension/analysis/fig_ontime_timeline.png)
+![Constellation with gateways](docs/constellation.png)
+
+## Results (seeds 2-6, paired traffic)
 
 | Variant | Mauritius on-time (B) | from Malaga | from LA | Retention loss A1->A2 (pp) | Delivered P95 in B (ms) | Optimizer steps | Sharing bytes | Alarms A1/B/A2 |
 |---|---|---|---|---|---|---|---|---|
@@ -43,10 +37,37 @@ The extension compares P1, P2 and P3 on held-out seeds 2-6. P3 met the retention
 | P2 | 97.5% | 100.0% | 94.6% | +0.00 | 105.9 | 3731653 | 46.9 MB | 6/23/9 |
 | P3 | 97.5% | 100.0% | 94.7% | +0.00 | 105.9 | 3731584 | 46.9 MB | 6/22/9 |
 
+**Outcome:** P3 meets the pre-declared retention criterion (no more than 2 pp worse than P1 on the original pair) and ties P1 on on-time delivery to Mauritius. In these runs the benefit of P3 is a label-free drift signal that costs nothing in retention; it does not beat P1 on on-time delivery. Measures were declared before running and not tuned in favour of P3.
+
+![On-time timeline](docs/fig_ontime_timeline.png)
+
+## Repository structure
+
+```text
+.
+|-- README.md, LICENSE, .gitignore
+|-- docs/                    figures used in this README
+|-- reproduction/            scripts, Slurm jobs and configs used to reproduce the paper's experiments
+|   |-- *.py, *.slurm        drivers (Fig. 4, 7b, 12; OneWeb checks; 8-gateway runs)
+|   |-- experiments/<run>/   per-run scripts, run.slurm, inputRL.csv configs
+|   `-- Satellite_Routing_Reproduction.ipynb
+`-- extension/
+    |-- sim/drift_rl.py      the whole extension in one file (P1/P2/P3, detector, analysis)
+    |-- launcher.py, run.slurm
+    `-- analysis/            results tables and plots
+```
 
 ## Running the code
 
-The scripts need the MA-DRL Routing Simulator (not included in this repo) and were run on a Slurm cluster. Each `experiments/<run>/run.slurm` shows the exact launch command; adjust the Python path and simulator path at the top of the scripts, then `sbatch run.slurm`.
+The MA-DRL Routing Simulator is not included. Install its requirements (Python 3.9-3.11, tensorflow 2.13, keras 2.13.1, numpy, pandas, matplotlib, simpy 4.0.1; CPU is enough), then:
+
+```powershell
+python extension/sim/drift_rl.py selftest
+python extension/sim/drift_rl.py run --sim <SIM> --seeds 2 3 4 5 6
+python extension/sim/drift_rl.py analyze <SIM>/Results --out analysis
+```
+
+Reproduction runs were launched with Slurm; see `reproduction/experiments/<run>/run.slurm`. Update the account, partition and paths for your cluster.
 
 ## License
 
