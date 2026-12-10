@@ -2,9 +2,9 @@
 
 Which neural-network checkpoint each experiment loads, and whether it can be fetched. Derived from the `nnpath` / `nnpathTarget` lines in each run's `simulation.py` or `evaluation_script.py`.
 
-## A. Released by the authors (retrievable)
+## A. Released by the authors (included in this repo)
 
-Source: [`pre_trained_NNs/` @ ``](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator/tree/c0976e9005e3acd0455831c4a493d7a3b8b5db3e/pre_trained_NNs). That commit is the latest one touching the folder, so the files are identical on `main` today.
+Copied unmodified into [`pre_trained_NNs/`](../pre_trained_NNs/). Upstream source: [`pre_trained_NNs/` @ ``](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator/tree/c0976e9005e3acd0455831c4a493d7a3b8b5db3e/pre_trained_NNs). That commit is the latest one touching the folder, so the files are identical on `main` today.
 
 | Checkpoint | Used by |
 |---|---|
