@@ -22,6 +22,8 @@ Plots: `analysis/fig_ontime_timeline.png` (held-out seeds 2-6, use this for resu
 
 Each satellite agent runs its own Page-Hinkley (PH) detector on its learning error. A rising TD error means the old policy no longer fits the traffic. The detector never sees the phase, the gateway switch or packet outcomes. Code: `PageHinkley` and `DriftController` in [sim/drift_rl.py](sim/drift_rl.py), hooked in before every `fit` call (`before_fit`).
 
+![How P3 detects drift with Page-Hinkley](../docs/page_hinkley_detector.png)
+
 1. **Signal.** At each training call, the batch-mean |TD error| (|target - predicted Q|) is computed and smoothed over the last `td_win` = 50 calls.
 2. **Warm-up.** The first `ph_warm` = 200 smoothed values are averaged into a baseline, the normal error level. Nothing is checked yet.
 3. **Normalise.** Each new value is divided by the baseline: `x_rel = x / baseline`. Normal behaviour gives `x_rel` close to 1.

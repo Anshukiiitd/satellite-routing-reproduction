@@ -21,7 +21,9 @@ In decentralized routing, a new gateway shows up and satellites must learn the n
 | **P2** | P1 plus a fixed anchor: `theta <- (1-beta)*theta + beta*theta0` after every update, where `theta0` is the loaded checkpoint |
 | **P3** | P2, but a **local Page-Hinkley detector** on the windowed mean \|TD-error\| sets `beta = 0` and multiplies Adam's learning rate for `t_boost` updates when it fires, then restores both |
 
-The detector never sees the phase, the gateway switch or packet outcomes. In the experiment it still reacts to the change: alarms go from about 6 (A1) to about 22 (B) and back to about 8 (A2).
+The detector never sees the phase, the gateway switch or packet outcomes. In the experiment it still reacts to the change: alarms go from about 6 (A1) to about 22 (B) and back to about 8 (A2). How the detector works, step by step, is in [extension/README.md](extension/README.md#how-drift-is-detected-in-p3-page-hinkley).
+
+![How P3 detects drift with Page-Hinkley](docs/page_hinkley_detector.png)
 
 ### Scenario
 
@@ -82,6 +84,12 @@ Copy `pre_trained_NNs/` from this repo into the simulator folder (next to `Simul
 ## Training step in the code
 
 How the Q-network weights and biases are learned: each satellite stores (state, action, reward, next state) in a replay buffer, samples a mini-batch, forms the target `r + gamma * max Q_target(next state)`, and takes one Adam step on the MSE between that target and the Q-value of the action actually taken (a one-hot mask zeroes the other three outputs). The target network is a hard copy of the Q-network, refreshed every `updateF = 1000` routing decisions.
+
+![How the weights and biases are learned](docs/training_step.png)
+
+The reward `r` in the target is built from three terms (queue penalty, progress toward the destination, and arrival/loop/unavailable-link events), with the constants taken from the released code:
+
+![How the reward is framed](docs/reward_function.png)
 
 These steps are in the authors' simulator. Every run folder under `reproduction/experiments/` holds a copy of it as `simulation.py`; the line numbers below are for [paper_mauritius3/nothing/simulation.py](reproduction/experiments/paper_mauritius3/nothing/simulation.py) and differ by about 10 from the authors' upstream file.
 
