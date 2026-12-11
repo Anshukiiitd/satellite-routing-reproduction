@@ -79,6 +79,23 @@ The authors' released models are included unmodified in [`pre_trained_NNs/`](pre
 Both OMNI-trained checkpoints are archived in this repo; their training sources are in [reproduction/checkpoint_training_sources](reproduction/checkpoint_training_sources) (see [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md)). [reproduction/CHECKPOINTS.md](reproduction/CHECKPOINTS.md) lists their OMNI paths, seeds and creation times.
 Copy `pre_trained_NNs/` from this repo into the simulator folder (next to `SimulationRL.py`) and pass that folder with `--sim <SIM>`.
 
+## Training step in the code
+
+How the Q-network weights and biases are learned: each satellite stores (state, action, reward, next state) in a replay buffer, samples a mini-batch, forms the target `r + gamma * max Q_target(next state)`, and takes one Adam step on the MSE between that target and the Q-value of the action actually taken (a one-hot mask zeroes the other three outputs). The target network is a hard copy of the Q-network, refreshed every `updateF = 1000` routing decisions.
+
+These steps are in the authors' simulator. Every run folder under `reproduction/experiments/` holds a copy of it as `simulation.py`; the line numbers below are for [paper_mauritius3/nothing/simulation.py](reproduction/experiments/paper_mauritius3/nothing/simulation.py) and differ by about 10 from the authors' upstream file.
+
+| Step | Where |
+|---|---|
+| Network 28-32-32-4, ReLU hidden layers, `random_uniform` init, MSE loss, Adam | lines 4335-4340 (`createModel`) |
+| Store (state, action, reward, next state) in the replay buffer | line 4270 (call), line 4397 (`store`) |
+| Target `r + gamma * max Q_target(next state)` | lines 4355-4358 |
+| Masked MSE, backpropagation and Adam update, one epoch per call | line 4380 (`qNetwork.fit(states, acts * expectedRewards[:, None], ...)`) |
+| Target network copied every `updateF = 1000` decisions | lines 210-211 (settings), 4283 and 4305 (`alignQTarget`) |
+| Congestion score used in the state | line 5414 (`getDeepSatScore`) |
+
+The extension hooks into the same `fit` call: [extension/sim/drift_rl.py](extension/sim/drift_rl.py) replaces it with an equivalent single Adam step that also feeds the drift detector.
+
 ## Running the code
 
 The authors' MA-DRL simulator ([SatCom-TELMA/MA-DRL_Routing_Simulator](https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator)) is not included; clone it separately. Install its requirements (Python 3.9-3.11, tensorflow 2.13, keras 2.13.1, numpy, pandas, matplotlib, simpy 4.0.1; CPU is enough), then:
